@@ -1,0 +1,1 @@
+{'admitted_vectors': 91, 'exact_output_tests': 6504, 'admitted_nonstable_vectors': 24, 'rejected_vectors': 8}

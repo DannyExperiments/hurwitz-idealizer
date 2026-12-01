@@ -1,0 +1,1 @@
+'Hurwitz.adjacentShift' depends on axioms: [propext, Quot.sound]

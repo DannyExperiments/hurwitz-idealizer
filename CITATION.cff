@@ -1,0 +1,17 @@
+---
+cff-version: 1.2.0
+message: Cite this version of the manuscript and proof archive.
+title: The coefficientwise idealizer of Hurwitz-stable polynomials
+type: software
+authors:
+- name: DannyExperiments
+repository-code: https://github.com/DannyExperiments/hurwitz-idealizer
+version: 1.0.0
+doi: 10.5281/zenodo.24722048
+preferred-citation:
+  type: article
+  title: The coefficientwise idealizer of Hurwitz-stable polynomials
+  authors:
+  - name: DannyExperiments
+  doi: 10.5281/zenodo.24722048
+  year: 2026

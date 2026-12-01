@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\raggedbottom
+\emergencystretch=2em
+\title{The coefficientwise idealizer of Hurwitz-stable polynomials}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+Shifted quasi-stability tests characterize all positive coefficientwise multipliers that preserve strict Hurwitz stability up to a prescribed degree. A separate companion identifies the exact-degree issue in the source's quasi-stable conjecture.
+\end{abstract}
+\maketitle
+See \cite{source} for the original problem.
+
+The companion's counterexample concerns the literal exact-degree definition of quasi-stable multipliers in Conjecture 2. The headline theorem establishes Conjecture 1.
+
+\section*{The theorem and its proof}
+
+\textbf{Answer: yes, in every degree.} Coefficientwise multiplication by a positive vector $b_0,\ldots,b_n$ preserves strict Hurwitz stability in all degrees at most $n$ if it passes every shifted basic quasi-stability test.
+
+\textbf{Exact source.} Micha\l{} Kudra, \emph{The idealizer of the semigroup of stable polynomials}, \href{https://arxiv.org/pdf/2605.07628v2\#page=2}{arXiv:2605.07628v2, PDF p. 2}, Conjecture 1: ``For any $n\in\mathbb N$, equality $Y_n=X_n$ holds.'' The same page defines $X_n$; \href{https://arxiv.org/pdf/2605.07628v2\#page=6}{\S{}3, PDF p. 6} defines $Y_n$ by the shifted tests for $k\ge2$ and $m+k\le n$. This is precisely the catalog question.
+
+\subsection*{1. Two tools}
+
+Write $F(x)=E(x^2)+xO(x^2)$. Call a real rational function Stieltjes here if it has the form
+\[
+c+\sum_j\frac{c_j}{y+r_j},\qquad c,c_j\ge0,\quad r_j>0.
+\]
+For strictly Hurwitz-stable $F$ with positive coefficients, Hermite--Biehler (Kudra, Theorem 4, \href{https://arxiv.org/pdf/2605.07628v2\#page=4}{PDF p. 4}) gives simple negative roots of $E$ and a Stieltjes ratio $O/E$. Indeed, the two parts interlace without a common root. For each root $-r_j$ of $E$, the numbers of roots of $O$ and $E$ strictly to its right are equal, counting multiplicities, so $O(-r_j)/E'(-r_j)>0$. The constant term at infinity is the ratio of leading coefficients if the degrees agree and zero otherwise. For quasi-stable $F$ of odd degree with positive coefficients, $E$ and $O$ have only negative real roots, and $\operatorname{Im}(O/E)\le0$ on the open upper half-plane $\mathbb H$, by applying the strict case to $F(x+\epsilon)$ and passing to the limit. The degrees and positive constant terms of both parts survive that limit.
+
+Conversely, suppose $E,O$ have positive coefficients, all roots of $E$ are negative real, and $\deg O\le\deg E$. If $\operatorname{Im}(O/E)\le0$ on $\mathbb H$, the ratio is Stieltjes. Its poles are negative, and a pole of order $d\ge2$ is impossible: the imaginary part of its leading Laurent term takes both signs along rays in the upper half-plane. At a simple pole the real residue is nonnegative by testing $y=-r+i\epsilon$, and the constant at infinity is nonnegative by the leading coefficients. Such a ratio gives quasi-stability: for $\operatorname{Re}x>0$, $E(x^2)\ne0$, and
+\[
+\operatorname{Re}\left(x\frac{O(x^2)}{E(x^2)}\right)\ge0,\qquad
+\frac{x}{x^2+r}=\frac12\left(\frac1{x-i\sqrt r}+\frac1{x+i\sqrt r}\right).
+\]
+Thus $1+xO(x^2)/E(x^2)\ne0$.
+
+If $H(y)=\sum_{i=0}^d h_i y^i=h_0\prod_{j=1}^d(1+\lambda_j y)$ with positive $h_0,\lambda_j$, let $L_H$ multiply coefficient $i$ by $h_i/\binom di$. Then $L_H$ preserves nonvanishing in $\mathbb H$ for complex polynomials of degree at most $d$. Polarize such a polynomial to $d$ symmetric multi-affine variables, replacing $y^i$ by $e_i/\binom di$. By \href{https://galaxy.agh.edu.pl/~rudol/StablePol/BorceaBranden.pdf}{Grace--Walsh--Szeg\H{o} coincidence}, the polarization is nonzero when every variable lies in the convex circular region $\mathbb H$. Substituting $\lambda_1y,\ldots,\lambda_dy$ and multiplying by $h_0$ gives $L_H$. For $d=0$ the map just scales. Fixing a second variable in $\mathbb H$ shows that applying the map to the first variable of a bivariate nonvanishing polynomial also preserves nonvanishing on $\mathbb H^2$.
+
+\subsection*{2. Passing the tests for an arbitrary negative-rooted factor}
+
+Write $T_mH=\sum_i b_{m+2i}h_i y^i$ whenever the indices exist. An even test $k=2d$ states that $T_m(1+y)^d$ has negative real roots: any other root would give a square root in the open right half-plane, or a zero constant term. Applying $L_H$ shows that $T_mH$ has negative real roots, using conjugation and positivity. The case $d=0$ is immediate.
+
+An odd test $k=2d+1$ states that $P(x^2)+xA(x^2)$ is quasi-stable, where $P=T_m(1+y)^d$ and $A=T_{m+1}(1+y)^d$. Thus $P,A$ have negative real roots and $\operatorname{Im}(A/P)\le0$ in $\mathbb H$ by \S{}1. This makes $P(y)+zA(y)$ nonvanishing on $\mathbb H^2$, as the only possible $z$ is $-P(y)/A(y)$, of nonpositive imaginary part. Apply $L_H$ in $y$. Now $T_mH(y)+z T_{m+1}H(y)$ does not vanish on $\mathbb H^2$, which implies
+\[
+\operatorname{Im}\frac{T_{m+1}H(y)}{T_mH(y)}\le0 \quad(y\in\mathbb H).
+\]
+Both parts are real-rooted by the even tests with legal indices. The ratio is Stieltjes by \S{}1. For $d=0$, no degree-one test is needed because the ratio is a positive constant.
+
+\subsection*{3. Combining adjacent tests at each pole}
+
+Take a strictly stable input $F$ with positive coefficients, of degree $s\le n$. Constants and linears are immediate. Let $k=\lfloor s/2\rfloor\ge1$. Section 1 gives $O=cE+\sum_{j=1}^k c_jH_j$, where $E=(y+r_j)H_j$, all $c_j,r_j>0$, and $c=0$ if $s$ is even. The output even and odd parts are $E_*=T_0E$ and $O_*=T_1O$. The even test at $m=0$, of degree $2k$, ensures that $E_*$ has negative real roots.
+
+Fix $j$ and put $P=T_0H_j$, $A=T_1H_j$, $B=T_2H_j$. The two odd tests for $d=k-1$ at $m=0,1$ give Stieltjes ratios $A/P$ and $B/A$ by \S{}2. The largest weight index needed is $2k$. When $k=1$, the ratios are positive constants instead. The coefficient shift gives
+\[
+\frac{E_*}{A}=r_j\frac{P}{A}+y\frac{B}{A}.
+\]
+In $\mathbb H$, $P/A$ has nonnegative imaginary part because $A/P$ is Stieltjes and nonvanishing there. Also $yB/A$ has positive imaginary part: the constant at infinity of the same-degree ratio $B/A$ is strictly positive, and $\operatorname{Im}(y/(y+r))>0$ for $r>0$. Hence $A/E_*$ has negative imaginary part. If $c>0$, then $s=2k+1$ and the unshifted odd test for $d=k$ makes $T_1E/E_*$ Stieltjes. Summing the terms in
+\[
+\frac{O_*}{E_*}=c\frac{T_1E}{E_*}+\sum_{j=1}^k c_j\frac{T_1H_j}{E_*}
+\]
+gives nonpositive imaginary part in $\mathbb H$. The first term is omitted outright if $c=0$, so it does not require a weight beyond degree $2k$. Thus $O_*/E_*$ is Stieltjes, and the output is quasi-stable by \S{}1.
+
+\subsection*{4. Strictness and necessity}
+
+In each degree the positive diagonal coefficient map is an invertible linear map. The strict Hurwitz-stable set of positive-coefficient polynomials is open. Its image is open and lies in the quasi-stable set by \S{}3. But a quasi-stable polynomial with a zero on the imaginary axis is not interior to that set: translating its argument by $-\epsilon$ shifts that root to the right and leaves the coefficients positive for sufficiently small $\epsilon>0$. The output is therefore strictly stable.
+
+Conversely, if the map preserves strict stability, apply it to $x^m Q_k(x)$ after substituting $x+\epsilon$ for $x$. These polynomials are strictly stable with positive coefficients, of fixed degree $m+k$. The image converges to the Hadamard product with $x^m Q_k(x)$, which therefore is quasi-stable. Removing the factor $x^m$ gives the required test. This proves $X_n=Y_n$.
+
+\section*{The quasi-stable exact-degree question}
+
+Kudra's arXiv v2, \S{}5, Conjecture 2, equates the quasi-stable multiplier class X\ensuremath{\star}\ensuremath{{}_n} with Y\ensuremath{\star}\ensuremath{{}_n}. The exact conjecture reads: ``For any n \ensuremath{\in} \ensuremath{\mathbb N}, equality Y\ensuremath{\star}\ensuremath{{}_n} = X\ensuremath{\star}\ensuremath{{}_n} holds.'' The displayed definition of X\ensuremath{\star}\ensuremath{{}_n} requires that f\ensuremath{\ast}g stay in H\ensuremath{\star}\ensuremath{{}_m} at every input degree m\ensuremath{\le}n. The definition of H\ensuremath{\star}\ensuremath{{}_m} requires degree exactly m, a positive constant term, nonnegative remaining coefficients and zeros in the closed left half-plane. With these definitions, X\ensuremath{\star}\ensuremath{{}_n}=X\ensuremath{{}_n} for every n, and Conjecture 2 is false for every even n\ensuremath{\ge}2. The same candidate class Y\ensuremath{\star}\ensuremath{{}_n} does characterize top-degree preservation using the included proof of Conjecture 1. It also characterizes all-degree preservation when degree loss is allowed. \href{https://arxiv.org/pdf/2605.07628v2\#page=2}{Definition of H\ensuremath{\star}\ensuremath{{}_m}, p. 2} \ensuremath{\cdot} \href{https://arxiv.org/pdf/2605.07628v2\#page=17}{Definition of X\ensuremath{\star}\ensuremath{{}_n} and Conjecture 2, p. 17}
+
+\subsection*{Literal preservation at every degree}
+
+Write g(x)=\ensuremath{\Sigma} b\ensuremath{{}_j}x\ensuremath{{}^j}, with b\ensuremath{{}_0},b\ensuremath{{}_n}>0 and every b\ensuremath{{}_j}\ensuremath{\ge}0. For 1\ensuremath{\le}j\ensuremath{\le}n, take the degree-j test f(x)=(1+x)\ensuremath{{}^j}. Its output has leading coefficient b\ensuremath{{}_j}. If the output must belong to H\ensuremath{\star}\ensuremath{{}_j}, then b\ensuremath{{}_j}>0. Thus a literal multiplier must already have strictly positive coefficients.
+
+For such g, coefficientwise multiplication is an invertible linear map in every degree m\ensuremath{\le}n. Strict Hurwitz polynomials form the interior, relative to the ambient open positive-coefficient space, of the closed-half-plane stability condition. To see the boundary assertion, translate x to x-\ensuremath{\epsilon} at a quasi-stable polynomial with an imaginary-axis root. This moves that root into the open right half-plane while preserving positive coefficients for small enough \ensuremath{\epsilon}. The strict set is open by continuity of roots. If g preserves quasi-stability, the image of an open neighborhood of a strictly stable input consists of quasi-stable polynomials, so the image of that input is strictly stable. Conversely, approximate each quasi-stable f by f(x+\ensuremath{\epsilon}). This is strictly stable, with positive coefficients, and converges coefficientwise to f. The output maintains positive leading and constant coefficients at the limit, so closed-half-plane stability follows by continuity. This proves X\ensuremath{\star}\ensuremath{{}_n}=X\ensuremath{{}_n} independently of Conjecture 1.
+
+Now let n=2\ensuremath{\ell}\ensuremath{\ge}2 and g\ensuremath{{}_e}(x)=1+x\ensuremath{{}^2}+\ensuremath{\cdots}+x\ensuremath{{}^2}\ensuremath{\ell}. Every even test in the extra branch of Y\ensuremath{\star}\ensuremath{{}_2}\ensuremath{\ell} stays (1+x\ensuremath{{}^2})\ensuremath{{}^v} for 2\ensuremath{\le}\ensuremath{\nu}\ensuremath{\le}\ensuremath{\ell}. This includes \ensuremath{\ell}=1, where the test list is empty. Thus g\ensuremath{{}_e}\ensuremath{\in}Y\ensuremath{\star}\ensuremath{{}_2}\ensuremath{\ell}. Yet (1+x)\ensuremath{\ast}g\ensuremath{{}_e}=1, which has degree zero. Therefore g\ensuremath{{}_e}\ensuremath{\notin}X\ensuremath{\star}\ensuremath{{}_2}\ensuremath{\ell}. For odd n, Y\ensuremath{\star}\ensuremath{{}_n}=Y\ensuremath{{}_n} by definition, and equality with X\ensuremath{\star}\ensuremath{{}_n} follows from the \#142 proof of X\ensuremath{{}_n}=Y\ensuremath{{}_n}. No contradiction to Conjecture 1 arises.
+
+\subsection*{What the extra even multipliers preserve}
+
+Consider either of two explicit tests on g with b\ensuremath{{}_0},b\ensuremath{{}_n}>0. One requires degree-n quasi-stable inputs to have degree-n quasi-stable outputs. The other requires that inputs at every degree m\ensuremath{\le}n have quasi-stable outputs at their actual degree, allowing a constant. Both imply that g\ensuremath{\ast}(1+x)\ensuremath{{}^n} is quasi-stable of degree n.
+
+Any real quasi-stable polynomial of positive constant and leading coefficients factors over R into strictly stable linear or quadratic factors and quadratics x\ensuremath{{}^2}+a\ensuremath{{}^2} with a>0. The strictly stable factors have all coefficients positive. If any such factor is present, the product of the full positive coefficient interval of their product with the even support of the other factors gives full positive support. Otherwise the support consists of every even power from 0 to n, with n even. Since binomial coefficients are positive, the same dichotomy holds for g.
+
+In the full positive support case, preservation at degree n also implies quasi-stable preservation at lower degree m. For f\ensuremath{\in}H\ensuremath{\star}\ensuremath{{}_m} take f(x)(1+\ensuremath{\epsilon}x)\textasciicircum{}(n-m) and pass to the coefficientwise limit of its outputs as \ensuremath{\epsilon}\ensuremath{\to}0. If the limit had a zero in the open right half-plane, a small circle around it would force nearby output zeros there by Rouch\'{e}'s theorem. The limit has degree m and positive leading and constant coefficients, so it belongs to H\ensuremath{\star}\ensuremath{{}_m}. The first part now puts g in X\ensuremath{{}_n}. For the degree-loss-permitted version full support ensures there is no degree loss. Conversely, X\ensuremath{{}_n} preserves all the quasi-stable classes by the first part.
+
+In the even-support case put g(x)=h(x\ensuremath{{}^2}), h(t)=\ensuremath{\Sigma}\_(j=0)\textasciicircum{}\ensuremath{\ell} b\ensuremath{{}_2}\ensuremath{{}_j}t\ensuremath{{}^j} with every b\ensuremath{{}_2}\ensuremath{{}_j}>0. The output is (h\ensuremath{\ast}E)(x\ensuremath{{}^2}) for f(x)=E(x\ensuremath{{}^2})+xO(x\ensuremath{{}^2}). For any f\ensuremath{\in}H\ensuremath{\star}\ensuremath{{}_m}, E has only negative real roots, unless E is constant. For strict inputs this follows from Hermite--Biehler. Approximate a quasi-stable input by f(x+\ensuremath{\epsilon}), and pass to the even-part limit using nonvanishing in the upper half-plane and the positive constant term. Real coefficients give only real roots, and the nonnegative coefficients and positive constant exclude nonnegative ones. This argument allows E to lose degree in the limit.
+
+For h to preserve negative real roots of exact degree \ensuremath{\ell}, the necessary and sufficient test is that B(t)=h\ensuremath{\ast}(1+t)\textasciicircum{}\ensuremath{\ell} have only negative real zeros. Necessity follows by testing E=(1+t)\textasciicircum{}\ensuremath{\ell}. For sufficiency polarize B as \ensuremath{\Sigma} b\ensuremath{{}_2}\ensuremath{{}_j} e\ensuremath{{}_j}(z\ensuremath{{}_1},\ldots{},z\ensuremath{\ell}), where e\ensuremath{{}_j} is elementary symmetric. For E(t)=E(0)\ensuremath{\prod}(1+c\ensuremath{{}_i}t), c\ensuremath{{}_i}>0, the output h\ensuremath{\ast}E is E(0) times this polarization evaluated at z\ensuremath{{}_i}=c\ensuremath{{}_i}t. If Im t>0, all z\ensuremath{{}_i} are in the upper half-plane. Grace--Walsh--Szeg\H{o} gives a common argument \ensuremath{\zeta} there with the same polarized value, which equals B(\ensuremath{\zeta}) and is nonzero. Real coefficients and positive support then give negative real roots. For E of lower degree, append factors (1+\ensuremath{\epsilon}t), pass to the limit, and use the same Rouch\'{e} argument to preserve upper-half-plane nonvanishing. Thus the top even binomial test implies every lower even test in the paper. For \ensuremath{\ell}=1 its top test is automatic.
+
+These facts give exactly X\ensuremath{{}_n} together with the extra even branch for either modified definition. The \#142 equality X\ensuremath{{}_n}=Y\ensuremath{{}_n} identifies that union with the paper's Y\ensuremath{\star}\ensuremath{{}_n}. \href{https://www.ams.org/journals/jams/2009-22-02/S0894-0347-08-00618-8/S0894-0347-08-00618-8.pdf}{Borcea--Br\"{a}nd\'{e}n, polarization and the Grace--Walsh--Szeg\H{o} theorem}
+
+\subsection*{Verification scope}
+
+The exact replay checks the displayed counterexample's coefficient identities over all even degrees through 128 and its loss of degree at every tested odd input degree. The proof supplies the all-degree argument. A focused title and conjecture search found v2 as the latest public version and no correction to the displayed quantifiers. Independent review verified the printed quantifier, the support classification, the treatment of the two limits and both repaired formulations. The two variants are alternatives to the printed definition, not assumptions about the author's intent.
+
+\section*{Verification and disclosure}
+The Lean file supplies supporting checks for the polynomial coefficient identity joining the two adjacent shifts.
+Finite replays illustrate particular instances. The arguments above establish the general statements.
+The manuscript and its evidence have undergone internal AI-assisted review.
+\bibliographystyle{amsplain}
+\nocite{*}
+\bibliography{references}
+\end{document}
